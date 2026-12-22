@@ -30,9 +30,11 @@ function base64ToBytes(value: string): Uint8Array {
 }
 
 async function deriveEncryptionKey(password: string, salt: Uint8Array): Promise<CryptoKey> {
-  const material = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveKey"]);
+  const passwordBytes = new Uint8Array(encoder.encode(password));
+  const saltBytes = new Uint8Array(salt);
+  const material = await crypto.subtle.importKey("raw", passwordBytes.buffer, "PBKDF2", false, ["deriveKey"]);
   return crypto.subtle.deriveKey(
-    { name: "PBKDF2", hash: "SHA-256", salt, iterations: PBKDF2_ITERATIONS },
+    { name: "PBKDF2", hash: "SHA-256", salt: saltBytes.buffer, iterations: PBKDF2_ITERATIONS },
     material,
     { name: "AES-GCM", length: 256 },
     false,
@@ -47,7 +49,9 @@ export async function encryptPrivateKey(privateKey: Uint8Array, password: string
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const key = await deriveEncryptionKey(password, salt);
-  const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, privateKey);
+  const plaintext = new Uint8Array(privateKey);
+  const ivBytes = new Uint8Array(iv);
+  const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv: ivBytes.buffer }, key, plaintext.buffer);
 
   return {
     version: 1,
@@ -71,10 +75,12 @@ export async function decryptPrivateKey(encrypted: EncryptedSecret, password: st
   if (salt.length !== 16 || iv.length !== 12) throw new Error("Invalid encrypted wallet data.");
 
   const key = await deriveEncryptionKey(password, salt);
+  const ivBytes = new Uint8Array(iv);
+  const ciphertextBytes = new Uint8Array(base64ToBytes(encrypted.ciphertext));
   const plaintext = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv },
+    { name: "AES-GCM", iv: ivBytes.buffer },
     key,
-    base64ToBytes(encrypted.ciphertext)
+    ciphertextBytes.buffer
   );
   const privateKey = new Uint8Array(plaintext);
   if (privateKey.length !== 32) {
