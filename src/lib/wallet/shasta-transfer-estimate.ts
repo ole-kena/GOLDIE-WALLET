@@ -3,11 +3,31 @@ import { isValidTronAddress } from "./tron";
 
 const SHASTA_API = "https://api.shasta.trongrid.io";
 
+type ShastaApiResponse = {
+  result?: {
+    result?: unknown;
+    message?: unknown;
+  };
+  energy_required?: unknown;
+  energy_used?: unknown;
+  message?: unknown;
+};
+
 export type ShastaEnergyEstimate = {
   energyRequired: number;
   source: "estimateenergy" | "triggerconstantcontract";
   resultMessage: string;
 };
+
+function asApiResponse(value: unknown): ShastaApiResponse {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return {};
+  return value as ShastaApiResponse;
+}
+
+function apiMessage(data: ShastaApiResponse): string {
+  const nestedMessage = data.result?.message;
+  return String(nestedMessage || data.message || "");
+}
 
 function addressParameter(address: string): string {
   if (!isValidTronAddress(address)) throw new Error("Invalid TRON address.");
@@ -18,7 +38,7 @@ function isPositiveSafeInteger(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
 }
 
-async function postSimulation(path: string, body: Record<string, unknown>): Promise<{ response: Response; data: Record<string, any> }> {
+async function postSimulation(path: string, body: Record<string, unknown>): Promise<{ response: Response; data: ShastaApiResponse }> {
   const response = await fetch(`${SHASTA_API}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -26,8 +46,12 @@ async function postSimulation(path: string, body: Record<string, unknown>): Prom
     cache: "no-store",
     signal: AbortSignal.timeout(12_000)
   });
-  let data: Record<string, any> = {};
-  try { data = await response.json() as Record<string, any>; } catch { /* handled below */ }
+  let data: ShastaApiResponse = {};
+  try {
+    data = asApiResponse(await response.json() as unknown);
+  } catch {
+    // A missing or invalid JSON body is handled by the response checks below.
+  }
   return { response, data };
 }
 
@@ -65,7 +89,7 @@ export async function estimateShastaTrc20Transfer(input: {
 
   // Public nodes may disable estimateenergy. Fall back only for endpoint/support failures,
   // not for a contract execution failure such as insufficient token balance.
-  const primaryMessage = String(primary.data.result?.message || primary.data.message || "");
+  const primaryMessage = apiMessage(primary.data);
   const endpointUnavailable =
     [404, 405, 501].includes(primary.response.status) ||
     /not found|not supported|disabled|not enabled|unknown endpoint|method not allowed/i.test(primaryMessage);
@@ -82,7 +106,7 @@ export async function estimateShastaTrc20Transfer(input: {
     throw new Error(`Shasta constant-call simulation returned HTTP ${fallback.response.status}.`);
   }
   if (fallback.data.result?.result !== true || !isPositiveSafeInteger(fallback.data.energy_used)) {
-    const message = String(fallback.data.result?.message || fallback.data.message || "");
+    const message = apiMessage(fallback.data);
     throw new Error(message || "Shasta could not simulate this transfer. Check the contract and sender token balance.");
   }
 
