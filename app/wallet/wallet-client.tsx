@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   createTronWallet,
   deriveTronWallet,
@@ -103,7 +104,7 @@ export default function WalletClient() {
   return (
     <main className="wallet-shell">
       <nav className="wallet-nav">
-        <a className="brand" href="/"><span className="brand-mark">G</span><span>GOLDIE <i>WALLET</i></span></a>
+        <Link className="brand" href="/"><span className="brand-mark">G</span><span>GOLDIE <i>WALLET</i></span></Link>
         <span className="nav-note">TRON · TESTNET FOUNDATION</span>
       </nav>
 
@@ -159,7 +160,7 @@ export default function WalletClient() {
             <p className="wallet-copy">Your encrypted wallet record has been saved in this browser. Your recovery phrase was not saved.</p>
             <div className="wallet-address"><small>TRON ADDRESS · TESTNET DEVELOPMENT</small><code>{address}</code></div>
             <div className="wallet-warning"><strong>Prototype status</strong><span>This is a wallet foundation only. It is not connected to TRON Shasta yet. Do not send real USDT or other funds to this address.</span></div>
-            <a className="wallet-button wallet-primary wallet-link" href="/">Return to GOLDIE</a>
+            <Link className="wallet-button wallet-primary wallet-link" href="/">Return to GOLDIE</Link>
           </>
         )}
 
