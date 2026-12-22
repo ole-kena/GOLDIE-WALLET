@@ -91,7 +91,7 @@ export default function TokenPanel({ walletAddress }: Props) {
           <p><b>Exact base units</b><span>{preview.rawAmount}</span></p>
           <p><b>TRC20 method</b><span>transfer(address,uint256)</span></p>
           <button className="wallet-button wallet-primary testnet-button" onClick={estimateTransfer} disabled={estimating}>{estimating ? "Estimating energy..." : "Estimate testnet energy"}</button>
-          {estimate && <div className="testnet-result"><small>SHASTA ENERGY ESTIMATE</small><strong>{estimate.energyRequired.toLocaleString()} <i>ENERGY</i></strong><p>{estimate.resultMessage}</p></div>}
+          {estimate && <div className="testnet-result"><small>SHASTA ENERGY ESTIMATE</small><strong>{estimate.energyRequired.toLocaleString()} <i>ENERGY</i></strong><p>Simulation: {estimate.source === "estimateenergy" ? "EstimateEnergy endpoint" : "Constant-call fallback"}</p><p>{estimate.resultMessage}</p></div>}
           <div className="wallet-warning"><strong>Not sent</strong><span>This is only a preview and optional energy estimate. No transaction has been signed or broadcast. Actual resource availability and fees may differ. Verify the token contract and recipient independently before any future transfer.</span></div>
         </div>}
       </div>}
