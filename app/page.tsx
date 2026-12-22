@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const features = [
   { number: "01", title: "Self-custody by design", detail: "Your wallet keys are intended to stay under your control. GOLDIE will never ask you to share your recovery phrase." },
   { number: "02", title: "USDT on TRON", detail: "A focused first release for USDT on the TRON network, with network and fee details made clear." },
@@ -8,7 +10,7 @@ export default function Home() {
   return (
     <main className="shell">
       <nav className="nav">
-        <a className="brand" href="/" aria-label="GOLDIE WALLET home"><img className="brand-logo" src="/goldie-original-symbol.png" alt="GOLDIE emblem" /><span>GOLDIE <i>WALLET</i></span></a>
+        <Link className="brand" href="/" aria-label="GOLDIE WALLET home"><img className="brand-logo" src="/goldie-original-symbol.png" alt="GOLDIE emblem" /><span>GOLDIE <i>WALLET</i></span></Link>
         <span className="nav-note">SELF-CUSTODY · USDT</span>
       </nav>
 
@@ -17,7 +19,7 @@ export default function Home() {
         <h1>Your crypto.<br /><em>Your control.</em></h1>
         <p className="intro">A considered, self-custody wallet experience for managing USDT. Built around clarity, security and control.</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="/wallet">Create a wallet <span>↗</span></a>
+          <Link className="button button-primary" href="/wallet">Create a wallet <span>↗</span></Link>
           <span className="build-label">TESTNET FOUNDATION · V0.1</span>
         </div>
         <div className="hero-art" aria-hidden="true">
