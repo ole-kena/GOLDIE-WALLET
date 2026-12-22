@@ -52,7 +52,16 @@ async function callConstant(contractAddress: string, ownerAddress: string, selec
   return data.constant_result[0];
 }
 
-export function formatTokenUnits(raw: bigint, decimals: number): string {\n  if (raw < 0n || !Number.isInteger(decimals) || decimals < 0 || decimals > 30) throw new Error("Invalid token amount.");\n  if (decimals === 0) return raw.toString();\n  const digits = raw.toString().padStart(decimals + 1, "0");\n  return `${digits.slice(0, -decimals)}.${digits.slice(-decimals)}`;\n}\n\nexport type ShastaTokenBalance = {
+export function formatTokenUnits(raw: bigint, decimals: number): string {
+  if (raw < 0n || !Number.isInteger(decimals) || decimals < 0 || decimals > 30) {
+    throw new Error("Invalid token amount.");
+  }
+  if (decimals === 0) return raw.toString();
+  const digits = raw.toString().padStart(decimals + 1, "0");
+  return `${digits.slice(0, -decimals)}.${digits.slice(-decimals)}`;
+}
+
+export type ShastaTokenBalance = {
   contractAddress: string;
   symbol: string;
   decimals: number;
@@ -76,10 +85,12 @@ export async function getShastaTokenBalance(ownerAddress: string, contractAddres
   const rawBalance = decodeUint(balanceData);
   if (!symbol || decimalsValue > 30n) throw new Error("Token contract returned unsupported metadata.");
   const decimals = Number(decimalsValue);
-  const digits = rawBalance.toString().padStart(decimals + 1, "0");
-  const formattedBalance = decimals === 0
-    ? digits
-    : `${digits.slice(0, -decimals)}.${digits.slice(-decimals)}`.replace(/\.?(0+)$/, (match, zeros: string) => match.includes(".") ? "" : match);
 
-  return { contractAddress, symbol, decimals, rawBalance: rawBalance.toString(), formattedBalance };
+  return {
+    contractAddress,
+    symbol,
+    decimals,
+    rawBalance: rawBalance.toString(),
+    formattedBalance: formatTokenUnits(rawBalance, decimals)
+  };
 }
