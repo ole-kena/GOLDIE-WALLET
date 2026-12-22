@@ -16,3 +16,13 @@
 .token-panel{margin-top:30px;padding-top:28px;border-top:1px solid var(--line)}
 .token-panel h2{font-size:24px;font-weight:500;margin:10px 0}
 .token-address{overflow-wrap:anywhere;font-family:monospace;font-size:10px;color:var(--gold-light)}
+
+.transfer-preview-form{margin-top:30px;padding-top:28px;border-top:1px solid var(--line)}
+.transfer-preview-form h2{font-size:24px;font-weight:500;margin:10px 0}
+.transfer-preview-result{margin-top:22px;padding:22px;border:1px solid var(--gold);background:var(--panel)}
+.transfer-preview-result>small{display:block;font:9px 'DM Mono',monospace;letter-spacing:.13em;color:var(--gold)}
+.transfer-preview-result>strong{display:block;font-size:32px;font-weight:500;margin:12px 0 18px}
+.transfer-preview-result>strong i{font:italic 19px 'Playfair Display',serif;color:var(--gold-light)}
+.transfer-preview-result>p{display:flex;flex-direction:column;gap:5px;margin:12px 0;font-size:11px;line-height:1.6}
+.transfer-preview-result>p b{font:9px 'DM Mono',monospace;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.transfer-preview-result>p span{overflow-wrap:anywhere;color:var(--gold-light)}
