@@ -40,7 +40,7 @@ export default function TestnetClient() {
   return (
     <main className="testnet-shell">
       <nav className="wallet-nav">
-        <Link className="brand" href="/"><span className="brand-mark">G</span><span>GOLDIE <i>WALLET</i></span></Link>
+        <Link className="brand" href="/"><img className="brand-logo" src="/goldie-mark.svg" alt="" /><span>GOLDIE <i>WALLET</i></span></Link>
         <span className="nav-note">SHASTA · READ ONLY</span>
       </nav>
       <section className="testnet-panel">
