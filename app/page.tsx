@@ -20,7 +20,7 @@ export default function Home() {
         <h1>Your crypto.<br /><em>Your control.</em></h1>
         <p className="intro">A considered, self-custody wallet experience for managing USDT. Built around clarity, security and control.</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="#architecture">Explore the vision <span>↗</span></a>
+          <a className="button button-primary" href="/wallet">Create a wallet <span>↗</span></a>
           <span className="build-label">FOUNDATION BUILD · V0.1</span>
         </div>
         <div className="hero-art" aria-hidden="true">
