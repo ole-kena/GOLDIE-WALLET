@@ -24,7 +24,7 @@ export default function Home() {
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-          <div className="coin hero-coin"><span>G</span></div>
+          <img className="hero-brand-logo" src="/goldie-original-symbol.png" alt="GOLDIE original emblem" />
           <div className="art-caption">DIGITAL ASSETS<br /><b>WITHOUT COMPROMISE</b></div>
         </div>
       </section>
