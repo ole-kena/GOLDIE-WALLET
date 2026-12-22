@@ -9,7 +9,7 @@ export default function Home() {
     <main className="shell">
       <nav className="nav">
         <a className="brand" href="#" aria-label="GOLDIE WALLET home">
-          <span className="brand-mark">G</span>
+          <img className="brand-logo" src="/goldie-mark.svg" alt="" />
           <span>GOLDIE <i>WALLET</i></span>
         </a>
         <span className="nav-note">SELF-CUSTODY · USDT</span>
@@ -44,7 +44,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <a className="brand" href="#"><span className="brand-mark">G</span><span>GOLDIE <i>WALLET</i></span></a>
+        <a className="brand" href="#"><img className="brand-logo" src="/goldie-mark.svg" alt="" /><span>GOLDIE <i>WALLET</i></span></a>
         <span>BUILT FOR A WORLD BEYOND LIMITS.</span>
         <span className="disclaimer">Experimental testnet prototype · Do not use real funds.</span>
       </footer>
