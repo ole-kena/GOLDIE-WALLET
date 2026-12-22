@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { estimateShastaTrc20Transfer } from "./shasta-transfer-estimate";
+import { privateKeyToTronAddress } from "./tron";
 
 test("rejects invalid addresses before making a network request", async () => {
   await assert.rejects(() => estimateShastaTrc20Transfer({
@@ -12,7 +13,7 @@ test("rejects invalid addresses before making a network request", async () => {
 });
 
 test("rejects malformed or out-of-range base-unit amounts", async () => {
-  const validAddress = "TJRabPrwbZy45sbavfcwan4b5wY4C2s8x";
+  const validAddress = privateKeyToTronAddress(new Uint8Array(32).fill(1));
   await assert.rejects(() => estimateShastaTrc20Transfer({
     ownerAddress: validAddress,
     tokenContract: validAddress,
