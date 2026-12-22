@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { getShastaTokenBalance, type ShastaTokenBalance } from "@/src/lib/wallet/shasta-token";
 import { buildTrc20TransferPreview, type Trc20TransferPreview } from "@/src/lib/wallet/transfer-preview";
+import { estimateShastaTrc20Transfer, type ShastaEnergyEstimate } from "@/src/lib/wallet/shasta-transfer-estimate";
 
 type Props = { walletAddress: string };
 
@@ -15,6 +16,8 @@ export default function TokenPanel({ walletAddress }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [previewError, setPreviewError] = useState("");
+  const [estimate, setEstimate] = useState<ShastaEnergyEstimate | null>(null);
+  const [estimating, setEstimating] = useState(false);
 
   async function checkToken() {
     setBusy(true);
@@ -85,8 +88,8 @@ export default function TokenPanel({ walletAddress }: Props) {
             <p><b>Recipient</b><span className="token-address">{preview.recipient}</span></p>
             <p><b>Token contract</b><span className="token-address">{preview.tokenContract}</span></p>
             <p><b>Exact base units</b><span>{preview.rawAmount}</span></p>
-            <p><b>TRC20 method</b><span>transfer(address,uint256)</span></p>
-            <div className="wallet-warning"><strong>Not sent</strong><span>This is only a preview. No transaction has been signed or broadcast. Network fees are not estimated here. Verify the token contract and recipient independently before any future transfer.</span></div>
+            <p><b>TRC20 method</b><span>transfer(address,uint256)</span></p>\n            <button className="wallet-button wallet-primary testnet-button" onClick={estimateTransfer} disabled={estimating}>{estimating ? "Estimating energy..." : "Estimate testnet energy"}</button>\n            {estimate && <div className="testnet-result"><small>SHASTA ENERGY ESTIMATE</small><strong>{estimate.energyRequired.toLocaleString()} <i>ENERGY</i></strong><p>{estimate.resultMessage}</p></div>}
+            <div className="wallet-warning"><strong>Not sent</strong><span>This is only a preview and optional energy estimate. No transaction has been signed or broadcast. Actual resource availability and fees may differ. Verify the token contract and recipient independently before any future transfer.</span></div>
           </div>}
         </div>
       </>}
