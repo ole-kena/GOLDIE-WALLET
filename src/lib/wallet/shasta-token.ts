@@ -83,7 +83,7 @@ export async function getShastaTokenBalance(ownerAddress: string, contractAddres
   const symbol = decodeString(symbolData);
   const decimalsValue = decodeUint(decimalsData);
   const rawBalance = decodeUint(balanceData);
-  if (!symbol || decimalsValue > 3BigInt("0")) throw new Error("Token contract returned unsupported metadata.");
+  if (!symbol || decimalsValue > BigInt("30")) throw new Error("Token contract returned unsupported metadata.");
   const decimals = Number(decimalsValue);
 
   return {
