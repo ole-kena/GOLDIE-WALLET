@@ -13,9 +13,7 @@ A web-based, native self-custody USDT wallet. Initial network target: TRON (TRC2
 - Initial network: TRON (TRC20)
 - Development network: TRON Shasta testnet
 
-## Milestone 01 — Wallet foundation
-
-Implemented in the browser-side wallet core:
+## Implemented foundation
 
 - BIP39 12-word English recovery phrase generation and validation
 - BIP44 TRON account derivation at `m/44'/195'/0'/0/0`
@@ -23,9 +21,12 @@ Implemented in the browser-side wallet core:
 - AES-256-GCM encryption for a 32-byte private key
 - PBKDF2-HMAC-SHA-256 password derivation (310,000 iterations)
 - Local browser storage for encrypted wallet records only
-- Automated tests for deterministic derivation, address checksums, encryption round-trip, wrong-password rejection, and weak-password rejection
+- Browser UI for creating or importing a wallet, backing up a recovery phrase, setting a password, and displaying the public TRON address
+- Read-only Shasta TRX and TRC20 token balance tools
+- Local TRC20 transfer preview and Shasta energy simulation; no signing or broadcast
+- Automated tests for wallet derivation, address checksums, encryption, exact token amount parsing, transfer preview, and energy simulation
 
-The wallet core does not call a backend and does not transmit secrets. The browser UI does not yet expose wallet creation, import, recovery, or transfers. No real funds or mainnet transactions are enabled.
+Wallet key generation, derivation, and encryption are performed in the browser. The app does not send the recovery phrase or private key to a GOLDIE backend. Only encrypted wallet data is saved in this browser's local storage. The recovery phrase is shown once during creation and is not saved by the app.
 
 ## Development
 
@@ -54,16 +55,17 @@ npm run build
 - PostgreSQL only for non-secret application data
 - TRON Shasta testnet integration before any mainnet capability
 
-## Security principles
+## Security principles and prototype warning
 
-- Never send private keys, seed phrases, or recovery material to the backend.
+- Never send private keys, seed phrases, or recovery material to the backend or to support.
 - Never log or transmit wallet secrets to analytics or customer support.
 - Use established cryptographic libraries; do not invent cryptography.
 - Keep recovery phrases out of persistent browser storage.
 - Show the network, recipient, amount, and fees before transaction approval.
 - Test recovery and transaction signing independently before enabling transfers.
-- A compromised browser or malicious injected script can still steal secrets while a wallet is unlocked; encryption at rest is not a substitute for a secure application and device.
-- Do not use real funds with this prototype.
+- A compromised browser, device, deployment pipeline, or malicious injected script can steal secrets while a wallet is unlocked. Encryption at rest does not protect against a compromised application or device.
+- This prototype has not undergone an independent security audit. Do not use real funds or mainnet.
+- Testnet token symbols do not prove token identity. Verify token contracts independently.
 
 ## Regulatory note
 
