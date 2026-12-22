@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getShastaAccount, sunToTrx } from "@/src/lib/wallet/shasta";
 import { loadEncryptedWallet } from "@/src/lib/wallet";
+import TokenPanel from "./token-panel";
 
 export default function TestnetClient() {
   const [address, setAddress] = useState("");
@@ -63,6 +64,7 @@ export default function TestnetClient() {
             <p>{accountExists ? "Account data found on Shasta." : "No account data found yet. This address may need testnet funds before it appears."}</p>
           </div>
         )}
+        {address && <TokenPanel walletAddress={address.trim()} />}
         <div className="wallet-warning"><strong>Safety</strong><span>Shasta is a test network. Test tokens have no real-world value. Do not send real USDT or mainnet assets here. This milestone does not enable transfers.</span></div>
         <Link className="testnet-back" href="/wallet">← Wallet setup</Link>
       </section>
