@@ -47,7 +47,7 @@ async function callConstant(contractAddress: string, ownerAddress: string, selec
   return data.constant_result[0];
 }
 
-export type ShastaTokenBalance = {
+export function formatTokenUnits(raw: bigint, decimals: number): string {\n  if (raw < 0n || !Number.isInteger(decimals) || decimals < 0 || decimals > 30) throw new Error("Invalid token amount.");\n  if (decimals === 0) return raw.toString();\n  const digits = raw.toString().padStart(decimals + 1, "0");\n  return `${digits.slice(0, -decimals)}.${digits.slice(-decimals)}`;\n}\n\nexport type ShastaTokenBalance = {
   contractAddress: string;
   symbol: string;
   decimals: number;
