@@ -1,0 +1,80 @@
+import { base58 } from "@scure/base";
+import { isValidTronAddress } from "./tron";
+
+const SHASTA_API = "https://api.shasta.trongrid.io";
+
+type ConstantCall = { result?: { result?: boolean }; constant_result?: string[] };
+
+function addressParameter(address: string): string {
+  if (!isValidTronAddress(address)) throw new Error("Invalid TRON address.");
+  const decoded = base58.decode(address);
+  return Array.from(decoded.slice(1, 21), (byte) => byte.toString(16).padStart(2, "0")).join("").padStart(64, "0");
+}
+
+function decodeUint(value: string): bigint {
+  if (!/^[0-9a-fA-F]{1,64}$/.test(value)) throw new Error("Token contract returned invalid numeric data.");
+  return BigInt(`0x${value}`);
+}
+
+function decodeString(value: string): string {
+  if (!/^(?:[0-9a-fA-F]{2})+$/.test(value)) throw new Error("Token contract returned invalid text data.");
+  const bytes = value.match(/.{2}/g)?.map((part) => Number.parseInt(part, 16)) ?? [];
+  const start = bytes.length >= 64 && bytes[0] === 0 && bytes[31] <= 32 ? 64 : 0;
+  const length = start === 64 ? Number(decodeUint(value.slice(64, 128))) : bytes.length;
+  const textBytes = bytes.slice(start === 64 ? 128 : 0, start === 64 ? 128 + length : bytes.length);
+  return new TextDecoder().decode(new Uint8Array(textBytes)).replace(/\0+$/g, "").trim();
+}
+
+async function callConstant(contractAddress: string, ownerAddress: string, selector: string, parameter = ""): Promise<string> {
+  const response = await fetch(`${SHASTA_API}/wallet/triggerconstantcontract`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      owner_address: ownerAddress,
+      contract_address: contractAddress,
+      function_selector: selector,
+      parameter,
+      visible: true
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(12_000)
+  });
+  if (!response.ok) throw new Error(`Shasta API returned HTTP ${response.status}.`);
+  const data = await response.json() as ConstantCall;
+  if (data.result?.result !== true || !data.constant_result?.[0]) {
+    throw new Error("Token contract call failed. Check the contract address and testnet account.");
+  }
+  return data.constant_result[0];
+}
+
+export type ShastaTokenBalance = {
+  contractAddress: string;
+  symbol: string;
+  decimals: number;
+  rawBalance: string;
+  formattedBalance: string;
+};
+
+export async function getShastaTokenBalance(ownerAddress: string, contractAddress: string): Promise<ShastaTokenBalance> {
+  if (!isValidTronAddress(ownerAddress)) throw new Error("Invalid wallet address.");
+  if (!isValidTronAddress(contractAddress)) throw new Error("Invalid token contract address.");
+
+  const parameter = addressParameter(ownerAddress);
+  const [symbolData, decimalsData, balanceData] = await Promise.all([
+    callConstant(contractAddress, ownerAddress, "symbol()"),
+    callConstant(contractAddress, ownerAddress, "decimals()"),
+    callConstant(contractAddress, ownerAddress, "balanceOf(address)", parameter)
+  ]);
+
+  const symbol = decodeString(symbolData);
+  const decimalsValue = decodeUint(decimalsData);
+  const rawBalance = decodeUint(balanceData);
+  if (!symbol || decimalsValue > 30n) throw new Error("Token contract returned unsupported metadata.");
+  const decimals = Number(decimalsValue);
+  const digits = rawBalance.toString().padStart(decimals + 1, "0");
+  const formattedBalance = decimals === 0
+    ? digits
+    : `${digits.slice(0, -decimals)}.${digits.slice(-decimals)}`.replace(/\.?(0+)$/, (match, zeros: string) => match.includes(".") ? "" : match);
+
+  return { contractAddress, symbol, decimals, rawBalance: rawBalance.toString(), formattedBalance };
+}
