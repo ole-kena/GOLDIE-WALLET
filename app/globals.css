@@ -9,7 +9,7 @@ a{color:inherit;text-decoration:none}
 .nav{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.19em}
 .brand i{font-style:normal;color:var(--gold);font-weight:500}
-.brand-logo{width:36px;height:36px;object-fit:contain;display:block}
+.brand-lockup{display:flex;align-items:center;gap:9px}.brand-symbol{height:38px;width:28px;object-fit:contain}.brand-name{display:flex;flex-direction:column;gap:1px}.brand-wordmark{width:88px;height:18px;object-fit:fill}.brand-name i{font-style:normal;color:var(--gold);font-size:8px;letter-spacing:.28em;font-weight:700}
 .nav-note,.eyebrow,.build-label,.section-heading>span,.feature-number,.footer>span{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--muted)}
 .hero{position:relative;min-height:650px;padding:112px 0 105px;overflow:hidden}
 .eyebrow{color:var(--gold);display:flex;align-items:center;gap:10px}
@@ -22,7 +22,7 @@ h1 em,.section-heading h2 em{font-family:'Nunito Sans','DM Sans',sans-serif;colo
 .button-primary{background:var(--gold);color:#111}
 .button-primary span{font-size:17px}
 .build-label{font-size:9px}
-.hero-art{position:absolute;width:430px;height:430px;right:1%;top:105px;border:1px solid rgba(198,167,107,.12);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(198,167,107,.09),transparent 66%)}
+.hero-logo-art{width:270px;height:270px;object-fit:contain;position:relative;z-index:1}.hero-art{position:absolute;width:430px;height:430px;right:1%;top:105px;border:1px solid rgba(198,167,107,.12);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(198,167,107,.09),transparent 66%)}
 .orbit{position:absolute;border:1px solid rgba(198,167,107,.22);border-radius:50%;transform:rotate(-28deg)}
 .orbit-one{width:340px;height:170px}.orbit-two{width:390px;height:250px;transform:rotate(52deg)}
 .coin{width:174px;height:174px;border-radius:50%;border:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 65px rgba(198,167,107,.12),inset 0 0 35px rgba(198,167,107,.08);color:var(--gold-light)}
@@ -38,6 +38,6 @@ h1 em,.section-heading h2 em{font-family:'Nunito Sans','DM Sans',sans-serif;colo
 .feature p{font-size:13px;color:var(--muted);line-height:1.7;margin:0;max-width:460px}
 .feature-arrow{color:var(--gold)}
 .footer{border-top:1px solid var(--line);padding:28px 0 35px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer .brand{font-size:10px}.footer .brand-logo{width:30px;height:30px}
+.footer .brand{font-size:10px}.footer .brand-symbol{height:30px;width:23px}.footer .brand-wordmark{width:72px;height:15px}
 .footer>span{font-size:8px}.footer .disclaimer{width:100%;letter-spacing:.04em;color:#77766e}
-@media(max-width:760px){.shell{padding:0 6%}.nav{height:72px}.nav-note{font-size:8px}.hero{min-height:760px;padding:83px 0 330px}h1{font-size:clamp(58px,15vw,86px)}.intro{font-size:14px;max-width:360px}.hero-art{width:300px;height:300px;top:auto;bottom:20px;right:50%;transform:translateX(50%)}.orbit-one{width:240px;height:120px}.orbit-two{width:270px;height:170px}.coin{width:130px;height:130px}.coin span{font-size:65px}.art-caption{bottom:14px;right:8px}.principles{grid-template-columns:1fr;gap:30px;padding:65px 0}.section-heading h2{font-size:37px}.feature{grid-template-columns:32px 1fr 15px;gap:10px}.footer{align-items:flex-start;flex-direction:column}.footer .disclaimer{margin-top:-8px}}
+@media(max-width:760px){.shell{padding:0 6%}.nav{height:72px}.nav-note{font-size:8px}.hero{min-height:760px;padding:83px 0 330px}h1{font-size:clamp(58px,15vw,86px)}.intro{font-size:14px;max-width:360px}.hero-art{width:300px;height:300px;top:auto;bottom:20px;right:50%;transform:translateX(50%)}.orbit-one{width:240px;height:120px}.orbit-two{width:270px;height:170px}.coin{width:130px;height:130px}.coin span{font-size:65px}.hero-logo-art{width:235px;height:235px}.art-caption{bottom:14px;right:8px}.principles{grid-template-columns:1fr;gap:30px;padding:65px 0}.section-heading h2{font-size:37px}.feature{grid-template-columns:32px 1fr 15px;gap:10px}.footer{align-items:flex-start;flex-direction:column}.footer .disclaimer{margin-top:-8px}}
