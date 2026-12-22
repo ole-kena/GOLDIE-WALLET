@@ -160,7 +160,7 @@ export default function WalletClient() {
             <p className="wallet-copy">Your encrypted wallet record has been saved in this browser. Your recovery phrase was not saved.</p>
             <div className="wallet-address"><small>TRON ADDRESS · TESTNET DEVELOPMENT</small><code>{address}</code></div>
             <div className="wallet-warning"><strong>Prototype status</strong><span>This is a wallet foundation only. It is not connected to TRON Shasta yet. Do not send real USDT or other funds to this address.</span></div>
-            <Link className="wallet-button wallet-primary wallet-link" href="/">Return to GOLDIE</Link>
+            <Link className="wallet-button wallet-primary wallet-link" href="/wallet/testnet">Open Shasta testnet</Link>
           </>
         )}
 
