@@ -7,7 +7,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'Nunito Sans','
 a{color:inherit;text-decoration:none}
 .shell{max-width:1240px;margin:0 auto;padding:0 6.2%}
 .nav{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:800;letter-spacing:.12em}.brand-logo{width:42px;height:52px;object-fit:contain;display:block;}
+ .brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;letter-spacing:.06em}.brand-logo{width:48px;height:48px;object-fit:contain;display:block;flex:0 0 auto;}
 .brand i{font-style:normal;color:var(--gold);font-weight:500}
 .brand-lockup{display:flex;align-items:center;gap:9px}.brand-symbol{height:38px;width:28px;object-fit:contain}.brand-name{display:flex;flex-direction:column;gap:1px}.brand-wordmark{width:88px;height:18px;object-fit:fill}.brand-name i{font-style:normal;color:var(--gold);font-size:8px;letter-spacing:.28em;font-weight:700}
 .nav-note,.eyebrow,.build-label,.section-heading>span,.feature-number,.footer>span{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--muted)}
@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none}
 .eyebrow{color:var(--gold);display:flex;align-items:center;gap:10px}
 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px #c6a76b}
 h1{font-size:clamp(58px,8vw,108px);line-height:.99;letter-spacing:-.065em;font-weight:500;margin:34px 0 24px;position:relative;z-index:2}
-h1 em,.section-heading h2 em{font-family:'Nunito Sans','DM Sans',sans-serif;color:var(--gold-light);font-weight:700}
+h1 em,.section-heading h2 em{font-family:'Nunito Sans','DM Sans',sans-serif;color:var(--gold-light);font-weight:700;font-style:normal}
 .intro{max-width:440px;color:#aaa99f;font-size:16px;line-height:1.8;position:relative;z-index:2}
 .hero-actions{display:flex;align-items:center;gap:22px;margin-top:36px;position:relative;z-index:2}
 .button{display:inline-flex;align-items:center;gap:28px;padding:15px 19px;font-size:12px;font-weight:600;letter-spacing:.04em}
@@ -29,8 +29,8 @@ h1 em,.section-heading h2 em{font-family:'Nunito Sans','DM Sans',sans-serif;colo
 .coin{width:174px;height:174px;border-radius:50%;border:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 65px rgba(198,167,107,.12),inset 0 0 35px rgba(198,167,107,.08);color:var(--gold-light)}
 .coin span{font-family:'Nunito Sans',sans-serif;font-size:86px;font-weight:800;line-height:1}
 .coin small{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.3em;margin-top:4px}
-.hero-coin{position:relative;z-index:1;animation:coin-float 5s ease-in-out infinite,coin-glow 4s ease-in-out infinite}
-.hero-coin span{background:linear-gradient(115deg,#f0dfb4 15%,#c6a76b 48%,#fff0c9 72%,#c6a76b);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:g-shimmer 5s linear infinite}
+ .hero-brand-logo{position:relative;z-index:1;width:210px;height:270px;object-fit:contain;filter:drop-shadow(0 16px 34px rgba(198,167,107,.12))}
+
 .art-caption{position:absolute;bottom:28px;right:20px;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.14em;line-height:1.8;color:var(--muted);text-align:right}
 .art-caption b{color:var(--gold);font-weight:400}
 .principles{border-top:1px solid var(--line);padding:90px 0 100px;display:grid;grid-template-columns:.8fr 1.2fr;gap:8%}
@@ -48,5 +48,5 @@ h1 em,.section-heading h2 em{font-family:'Nunito Sans','DM Sans',sans-serif;colo
 @keyframes g-shimmer{to{background-position:220% center}}
 @keyframes orbit-drift{to{transform:rotate(332deg)}}
 @keyframes orbit-drift-reverse{to{transform:rotate(-308deg)}}
-@media(prefers-reduced-motion:reduce){.hero-coin,.hero-coin span,.orbit-one,.orbit-two{animation:none}}
-@media(max-width:760px){.shell{padding:0 6%}.nav{height:72px}.nav-note{font-size:8px}.hero{min-height:760px;padding:83px 0 330px}h1{font-size:clamp(58px,15vw,86px)}.intro{font-size:14px;max-width:360px}.hero-art{width:300px;height:300px;top:auto;bottom:20px;right:50%;transform:translateX(50%)}.orbit-one{width:240px;height:120px}.orbit-two{width:270px;height:170px}.coin{width:130px;height:130px}.coin span{font-size:65px}.art-caption{bottom:14px;right:8px}.principles{grid-template-columns:1fr;gap:30px;padding:65px 0}.section-heading h2{font-size:37px}.feature{grid-template-columns:32px 1fr 15px;gap:10px}.footer{align-items:flex-start;flex-direction:column}.footer .disclaimer{margin-top:-8px}}
+@media(prefers-reduced-motion:reduce){.orbit-one,.orbit-two{animation:none}}
+@media(max-width:760px){.shell{padding:0 6%}.nav{height:72px}.nav-note{font-size:8px}.hero{min-height:760px;padding:83px 0 330px}h1{font-size:clamp(58px,15vw,86px)}.intro{font-size:14px;max-width:360px}.hero-art{width:300px;height:300px;top:auto;bottom:20px;right:50%;transform:translateX(50%)}.orbit-one{width:240px;height:120px}.orbit-two{width:270px;height:170px}.coin{width:130px;height:130px}.coin span{font-size:65px}.hero-brand-logo{width:170px;height:220px}.art-caption{bottom:14px;right:8px}.principles{grid-template-columns:1fr;gap:30px;padding:65px 0}.section-heading h2{font-size:37px}.feature{grid-template-columns:32px 1fr 15px;gap:10px}.footer{align-items:flex-start;flex-direction:column}.footer .disclaimer{margin-top:-8px}}
