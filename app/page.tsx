@@ -43,7 +43,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <a className="brand" href="/" aria-label="GOLDIE WALLET home"><img className="brand-logo" src="/goldie-original-symbol.png" alt="GOLDIE emblem" /><span>GOLDIE <i>WALLET</i></span></a>
+        <Link className="brand" href="/" aria-label="GOLDIE WALLET home"><img className="brand-logo" src="/goldie-original-symbol.png" alt="GOLDIE emblem" /><span>GOLDIE <i>WALLET</i></span></Link>
         <span>BUILT FOR A WORLD BEYOND LIMITS.</span>
         <span className="disclaimer">Experimental testnet prototype · Do not use real funds.</span>
       </footer>
