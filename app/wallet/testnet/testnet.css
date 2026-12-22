@@ -1,5 +1,5 @@
 .testnet-shell{max-width:900px;margin:0 auto;padding:0 6% 70px;min-height:100vh}
-.brand-lockup{display:flex;align-items:center;gap:9px}.brand-symbol{height:38px;width:28px;object-fit:contain}.brand-name{display:flex;flex-direction:column;gap:1px}.brand-wordmark{width:88px;height:18px;object-fit:fill}.brand-name i{font-style:normal;color:var(--gold);font-size:8px;letter-spacing:.28em;font-weight:700}
+.brand-logo{width:42px;height:52px;object-fit:contain;display:block}.brand{font-family:'Nunito Sans','DM Sans',sans-serif;font-size:15px;font-weight:800;letter-spacing:.12em}.brand i{font-style:normal;color:var(--gold);font-weight:700}
 .testnet-panel{max-width:620px;margin:76px auto 0}
 .testnet-network{display:flex;align-items:center;gap:13px;padding:16px 18px;border:1px solid var(--line);background:var(--panel);margin:28px 0}
 .network-indicator{width:9px;height:9px;border-radius:50%;background:#c6a76b;box-shadow:0 0 12px rgba(198,167,107,.5)}
