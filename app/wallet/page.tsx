@@ -1,3 +1,4 @@
+import "./wallet.css";
 import WalletClient from "./wallet-client";
 
 export const metadata = {
