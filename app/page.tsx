@@ -8,10 +8,7 @@ export default function Home() {
   return (
     <main className="shell">
       <nav className="nav">
-        <a className="brand" href="#" aria-label="GOLDIE WALLET home">
-          <img className="brand-logo" src="/goldie-mark.svg" alt="" />
-          <span>GOLDIE <i>WALLET</i></span>
-        </a>
+        <a className="brand" href="/" aria-label="GOLDIE WALLET home"><img className="brand-logo" src="/goldie-original-symbol.png" alt="GOLDIE emblem" /><span>GOLDIE <i>WALLET</i></span></a>
         <span className="nav-note">SELF-CUSTODY · USDT</span>
       </nav>
 
@@ -25,7 +22,7 @@ export default function Home() {
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-          <img className="hero-logo-art" src="/goldie-full.svg" alt="GOLDIE" />
+          <img className="hero-logo-art" src="/goldie-original-symbol.png" alt="GOLDIE emblem" />
           <div className="art-caption">DIGITAL ASSETS<br /><b>WITHOUT COMPROMISE</b></div>
         </div>
       </section>
@@ -44,7 +41,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <a className="brand" href="#"><span className="brand-lockup"><img className="brand-symbol" src="/goldie-symbol.svg" alt="" /><span className="brand-name"><img className="brand-wordmark" src="/goldie-wordmark.svg" alt="GOLDIE" /><i>WALLET</i></span></span></a>
+        <a className="brand" href="/" aria-label="GOLDIE WALLET home"><img className="brand-logo" src="/goldie-original-symbol.png" alt="GOLDIE emblem" /><span>GOLDIE <i>WALLET</i></span></a>
         <span>BUILT FOR A WORLD BEYOND LIMITS.</span>
         <span className="disclaimer">Experimental testnet prototype · Do not use real funds.</span>
       </footer>
