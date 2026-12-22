@@ -18,11 +18,16 @@ function decodeUint(value: string): bigint {
 
 function decodeString(value: string): string {
   if (!/^(?:[0-9a-fA-F]{2})+$/.test(value)) throw new Error("Token contract returned invalid text data.");
-  const bytes = value.match(/.{2}/g)?.map((part) => Number.parseInt(part, 16)) ?? [];
-  const start = bytes.length >= 64 && bytes[0] === 0 && bytes[31] <= 32 ? 64 : 0;
-  const length = start === 64 ? Number(decodeUint(value.slice(64, 128))) : bytes.length;
-  const textBytes = bytes.slice(start === 64 ? 128 : 0, start === 64 ? 128 + length : bytes.length);
-  return new TextDecoder().decode(new Uint8Array(textBytes)).replace(/\0+$/g, "").trim();
+  let textHex = value;
+  if (value.length >= 128 && decodeUint(value.slice(0, 64)) === 32n) {
+    const length = decodeUint(value.slice(64, 128));
+    if (length > 256n || 128n + length * 2n > BigInt(value.length)) {
+      throw new Error("Token contract returned invalid text length.");
+    }
+    textHex = value.slice(128, 128 + Number(length) * 2);
+  }
+  const bytes = textHex.match(/.{2}/g)?.map((part) => Number.parseInt(part, 16)) ?? [];
+  return new TextDecoder().decode(new Uint8Array(bytes)).replace(/\0+$/g, "").trim();
 }
 
 async function callConstant(contractAddress: string, ownerAddress: string, selector: string, parameter = ""): Promise<string> {
