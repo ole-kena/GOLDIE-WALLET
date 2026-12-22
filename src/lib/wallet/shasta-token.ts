@@ -19,9 +19,9 @@ function decodeUint(value: string): bigint {
 function decodeString(value: string): string {
   if (!/^(?:[0-9a-fA-F]{2})+$/.test(value)) throw new Error("Token contract returned invalid text data.");
   let textHex = value;
-  if (value.length >= 128 && decodeUint(value.slice(0, 64)) === 32n) {
+  if (value.length >= 128 && decodeUint(value.slice(0, 64)) === BigInt("32")) {
     const length = decodeUint(value.slice(64, 128));
-    if (length > 256n || 128n + length * 2n > BigInt(value.length)) {
+    if (length > BigInt("256") || BigInt("128") + length * BigInt("2") > BigInt(value.length)) {
       throw new Error("Token contract returned invalid text length.");
     }
     textHex = value.slice(128, 128 + Number(length) * 2);
@@ -53,7 +53,7 @@ async function callConstant(contractAddress: string, ownerAddress: string, selec
 }
 
 export function formatTokenUnits(raw: bigint, decimals: number): string {
-  if (raw < 0n || !Number.isInteger(decimals) || decimals < 0 || decimals > 30) {
+  if (raw < BigInt("0") || !Number.isInteger(decimals) || decimals < 0 || decimals > 30) {
     throw new Error("Invalid token amount.");
   }
   if (decimals === 0) return raw.toString();
@@ -83,7 +83,7 @@ export async function getShastaTokenBalance(ownerAddress: string, contractAddres
   const symbol = decodeString(symbolData);
   const decimalsValue = decodeUint(decimalsData);
   const rawBalance = decodeUint(balanceData);
-  if (!symbol || decimalsValue > 30n) throw new Error("Token contract returned unsupported metadata.");
+  if (!symbol || decimalsValue > 3BigInt("0")) throw new Error("Token contract returned unsupported metadata.");
   const decimals = Number(decimalsValue);
 
   return {
