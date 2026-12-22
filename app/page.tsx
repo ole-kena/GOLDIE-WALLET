@@ -21,7 +21,7 @@ export default function Home() {
         <p className="intro">A considered, self-custody wallet experience for managing USDT. Built around clarity, security and control.</p>
         <div className="hero-actions">
           <a className="button button-primary" href="/wallet">Create a wallet <span>↗</span></a>
-          <span className="build-label">FOUNDATION BUILD · V0.1</span>
+          <span className="build-label">TESTNET FOUNDATION · V0.1</span>
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="orbit orbit-one" /><div className="orbit orbit-two" />
@@ -46,7 +46,7 @@ export default function Home() {
       <footer className="footer">
         <a className="brand" href="#"><span className="brand-mark">G</span><span>GOLDIE <i>WALLET</i></span></a>
         <span>BUILT FOR A WORLD BEYOND LIMITS.</span>
-        <span className="disclaimer">Prototype only · No wallet creation or transactions are enabled.</span>
+        <span className="disclaimer">Experimental testnet prototype · Do not use real funds.</span>
       </footer>
     </main>
   );
